@@ -1,3 +1,7 @@
+This page is deprecated.  See [the documentation in the repository's doc directory](blob/master/doc/query-examples.md).
+
+----
+
 Here are some queries to be used with the https://beta.eol.org/service/cypher meta-service, for experimentation.  Feel free to add your own.
 
 The plan is eventually to turn off the Cypher service, replacing it with multiple services, each with its own query or queries.
