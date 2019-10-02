@@ -43,7 +43,7 @@ cd /usr/local/src; tar xzf ~/Downloads/neo4j-community-3.5.11-unix.tar.gz
 ### Get the web app started
 ```
 bin/rake db:migrate RAILS_ENV=development 
-rails r 'user = User.create!({email: "qwy104@mumble.net", username: "eol4", password: "eol4eol4", role: :power_user}); user.activate'
+rails r 'user = User.create!({email: "qwy104@mumble.net", username: "eol4", password: "not-in-wiki", role: :power_user}); user.activate'
 mysql -ueol -peol eol_development
 wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.2.1-amd64.deb
 sudo dpkg -i elasticsearch-7.2.1-amd64.deb
