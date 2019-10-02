@@ -10,6 +10,7 @@ mkdir -p "$(rbenv root)"/plugins
 git clone https://github.com/rbenv/ruby-build.git "$(rbenv root)"/plugins/ruby-build
 rbenv install 2.4.4
 gem install bundler -v 1.17.3 -n ~/.rbenv/versions/2.4.4/bin -w
+  <NOTE: since I did this the web app has been updated to use bundler 2.0.2>
   <in a clone of the eol_website repo:>
 rbenv rehash
 bundle
