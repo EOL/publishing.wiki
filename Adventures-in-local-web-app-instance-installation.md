@@ -31,7 +31,8 @@ create database eol_development;
 grant all privileges on eol_development.* to 'eol'@'localhost';
 flush privileges;
 ```
-### Install and start neo4j (which requires Java)
+### Install and start neo4j, which requires Java
+```
 sudo apt-get install openjdk-8-jdk
   <download Neo4j Community Edition 3.5.11 from neo4j.com>
 tar xzf ~/Downloads/neo4j-community-3.5.11-unix.tar.gz 
