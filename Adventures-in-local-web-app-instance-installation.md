@@ -40,15 +40,18 @@ cd /usr/local/src; tar xzf ~/Downloads/neo4j-community-3.5.11-unix.tar.gz
 /usr/local/src/neo4j-community-3.5.11/bin/neo4j start
   <set neo4j password in secrets.yml correctly>
 ```
-### Get the web app started
+### Install elasticsearch
 ```
-bin/rake db:migrate RAILS_ENV=development 
-rails r 'user = User.create!({email: "qwy104@mumble.net", username: "eol4", password: "not-in-wiki", role: :power_user}); user.activate'
-mysql -ueol -peol eol_development
 wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.2.1-amd64.deb
 sudo dpkg -i elasticsearch-7.2.1-amd64.deb
 sudo systemctl start elasticsearch
-rails s
+```
+### Get the web app started
+```
+bin/rake db:migrate RAILS_ENV=development 
+bin/rails r 'user = User.create!({email: "qwy104@mumble.net", username: "eol4", password: "not-in-wiki", role: :power_user}); user.activate'
+mysql -ueol -peol eol_development
+bin/rails s
   <get api token>
 ```
 Maybe in future for benefit of neo4j: increase OS limit on number of open files
