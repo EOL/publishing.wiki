@@ -45,4 +45,27 @@ RETURN stop_id, stop.canonical
 ORDER BY stop.page_id, stop_id
 LIMIT 1000
 ```
+
+## Find stop nodes that are not under start nodes
+
+```
+MATCH (r:Resource {resource_id: 640})<-[:supplier]-
+      (t:Trait)-[:metadata]->
+      (m2:MetaData)-[:predicate]->
+      (:Term {uri: 'https://eol.org/schema/terms/stops_at'})
+OPTIONAL MATCH 
+      (t)-[:metadata]->
+      (m1:MetaData)-[:predicate]->
+      (:Term {uri: 'https://eol.org/schema/terms/starts_at'})
+WITH toInteger(m2.measurement) AS stop_id,
+     toInteger(m1.measurement) AS start_id,
+     t
+MATCH (stop:Page {page_id: stop_id})
+MATCH (start:Page {page_id: start_id})
+OPTIONAL MATCH (stop)-[z:parent*1..]->(start)
+WITH stop_id, stop, t
+WHERE z IS NULL
+RETURN stop_id, stop.canonical, t.eol_pk
+ORDER BY stop.page_id, stop_id
+LIMIT 1000
 ```
