@@ -1,0 +1,7 @@
+# Term Label Translation
+
+## APIs
+We have a system for fetching term label translations and writing them to the usual YAML files for providers that have APIs with translations available. At this stage we have adapters for geonames.org and wikidata.org, and have deployed translations fetched from those providers. See `lib/tasks/term_names.rake` and `lib/term_names.rb` for entry points into the code.
+
+## Translatewiki
+We have also included some terms for translation in the `config/en.yml` master used by Translatewiki. Translations for these terms will come online as we receive them. There is a section at the end of the file with a label "Terms". Terms for each provider should be listed separately in the manner of the previous entries. 
