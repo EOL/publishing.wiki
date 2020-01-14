@@ -1,3 +1,7 @@
+# Interface translation
+
+# Vernacular names translation
+
 # Term Label Translation
 
 ## APIs
