@@ -1,7 +1,3 @@
-# Interface translation
-
-# Vernacular names translation
-
 # Term Label Translation
 
 ## APIs
@@ -9,3 +5,8 @@ We have a system for fetching term label translations and writing them to the us
 
 ## Translatewiki
 We have also included some terms for translation in the [config/locales/en.yml](../tree/master/config/locales/en.yml) master used by Translatewiki. Translations for these terms will come online as we receive them. There is a section at the end of the file with a label "Terms". Terms for each provider should be listed separately in the manner of the previous entries. 
+
+# Vernacular names translation
+
+# Interface translation
+
