@@ -1,4 +1,9 @@
 # Interface translation
+## Translatewiki
+Translations for static interface text on EOL are provided by [Translatewiki](https://translatewiki.net/). See their [FAQs](https://translatewiki.net/wiki/FAQ) if you'd like to get involved.
+
+## Common names
+Common names, like other EOL content (e.g., trait data, images), are provided by many sources. Providers include language/locale codes to allow us to identify the language a given name belongs to.
 
 # Term Label Translation
 
