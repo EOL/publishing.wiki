@@ -1,8 +1,8 @@
 I recently (10/1/2019) installed eol_website on a GNU/Linux laptop (distro = PureOS which is similar to Ubuntu).  Here is a cleaned up version of what I did. I may have made mistakes in the cleanup process, but maybe this information will be useful.
 
-UPDATE: Ruby version is now 2.6.5; added webapp setup instructions
+UPDATE: Ruby version is now 2.6.5; added further webapp setup instructions
 
-### Install appropriate version of ruby, and initialize the web app
+### Install appropriate version of ruby
 ```
   <install rbenv, e.g. with sudo apt-get install rbenv>
 rbenv init
