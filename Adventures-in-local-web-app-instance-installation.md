@@ -1,5 +1,7 @@
 I recently (10/1/2019) installed eol_website on a GNU/Linux laptop (distro = PureOS which is similar to Ubuntu).  Here is a cleaned up version of what I did. I may have made mistakes in the cleanup process, but maybe this information will be useful.
 
+UPDATE: Ruby version is now 2.6.5; added webapp setup instructions
+
 ### Install appropriate version of ruby, and initialize the web app
 ```
   <install rbenv, e.g. with sudo apt-get install rbenv>
@@ -8,14 +10,13 @@ rbenv init
   <restart shell (or whatever) to activate this>
 mkdir -p "$(rbenv root)"/plugins
 git clone https://github.com/rbenv/ruby-build.git "$(rbenv root)"/plugins/ruby-build
-rbenv install 2.4.4
-gem install bundler -v 1.17.3 -n ~/.rbenv/versions/2.4.4/bin -w
-  <NOTE: since I did this the web app has been updated to use bundler 2.0.2>
+rbenv install 2.6.5
+  <install bundler 2.0.2 if necessary? a later version might work?>
 rbenv rehash
   <cd to your clone of the eol_website repo>
-bundle
+bin/bundle
 ```
-### Install and set up mariadb (mysql)
+### Install and set up mariadb (= mysql)
 ```
 sudo apt-get install libmariadb-dev
 sudo apt-get install mariadb-server
@@ -32,12 +33,14 @@ grant all privileges on eol_development.* to 'eol'@'localhost';
 flush privileges;
 ```
 ### Install and start neo4j, which requires Java
+
+As of 3/20/2020, the EOL production server is running neo4j 3.5.7.
 ```
 sudo apt-get install openjdk-8-jdk
   <download Neo4j Community Edition 3.5.11 from neo4j.com>
 tar xzf ~/Downloads/neo4j-community-3.5.11-unix.tar.gz 
-cd /usr/local/src; tar xzf ~/Downloads/neo4j-community-3.5.11-unix.tar.gz
-/usr/local/src/neo4j-community-3.5.11/bin/neo4j start
+cd /usr/local/src; tar xzf ~/Downloads/neo4j-community-3.5.7-unix.tar.gz
+/usr/local/src/neo4j-community-3.5.7/bin/neo4j start
   <set neo4j password in secrets.yml correctly>
 ```
 ### Install elasticsearch
@@ -46,7 +49,7 @@ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.2.1-am
 sudo dpkg -i elasticsearch-7.2.1-amd64.deb
 sudo systemctl start elasticsearch
 ```
-### Get the web app started
+### Start the web app
 ```
 bin/rake db:migrate RAILS_ENV=development 
 bin/rails r 'user = User.create!({email: "qwy104@mumble.net", username: "eol4", password: "not-in-wiki", role: :power_user}); user.activate'
@@ -54,4 +57,17 @@ mysql -ueol -peol eol_development
 bin/rails s
   <get api token>
 ```
+
+### Set up web app state
+```
+bin/rails r "ImportRun.delete_all" 
+bin/rake sync
+```
+At this point all the local resource ids are essentially random.  We would like for them to agree with one of the EOL resource repositories so that we can load resources.  To do this we need to get ahold of the correct ids, and alter the keys in the `resources` table in the database.
+```
+wget http://content.eol.org/resources.json
+```
+Script here: (deserves a better home) https://github.com/jar398/testbed/blob/master/clobber_resource_ids.rb
+
+### Misc
 Maybe in future for benefit of neo4j: increase OS limit on number of open files
