@@ -64,9 +64,13 @@ bin/rake sync
 ```
 At this point all the local resource ids are essentially random.  We would like for them to agree with one of the EOL resource repositories so that we can load resources.  To do this we need to get ahold of the correct ids, and alter the keys in the `resources` table in the database.
 ```
-wget http://content.eol.org/resources.json
+wget "http://content.eol.org/resources.json?per_page=1000"
 ```
-This script should do it: (deserves a better home) https://github.com/jar398/testbed/blob/master/clobber_resource_ids.rb
+Then, to ensure we don't get resource records competing transiently for unique ids, bump all the ids.  At the mysql prompt, do this:
+```
+update resources set id = id + 10000;
+```
+This script should now accomplish the renumbering: (deserves a better home) https://github.com/jar398/testbed/blob/master/clobber_resource_ids.rb
 
 ### Start the web app
 ```
