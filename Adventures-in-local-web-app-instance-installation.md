@@ -41,7 +41,6 @@ sudo apt-get install openjdk-8-jdk
 tar xzf ~/Downloads/neo4j-community-3.5.11-unix.tar.gz 
 cd /usr/local/src; tar xzf ~/Downloads/neo4j-community-3.5.7-unix.tar.gz
 /usr/local/src/neo4j-community-3.5.7/bin/neo4j start
-  <set neo4j password in secrets.yml correctly>
 ```
 ### Install elasticsearch
 ```
@@ -49,17 +48,17 @@ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.2.1-am
 sudo dpkg -i elasticsearch-7.2.1-amd64.deb
 sudo systemctl start elasticsearch
 ```
-### Start the web app
-```
-bin/rake db:migrate RAILS_ENV=development 
-bin/rails r 'user = User.create!({email: "qwy104@mumble.net", username: "eol4", password: "not-in-wiki", role: :power_user}); user.activate'
-mysql -ueol -peol eol_development
-bin/rails s
-  <get api token>
-```
+### Configure the web app
+
+Copy config/secrets.sample.yml to config/secrets.yml and immediately edit it as follows:
+ 1. Under `db:`, set `username: eol` and `password: eol`
+ 1. Under `repository:`, set `url:` to either `https://beta-repo.eol.org` or `https://repo.eol.org` (I'm not sure which would be better for general development... sometimes beta is behind production)
+ 1. Set neo4j username and password if you changed them
+ 1. Under `development:` add `json_web_token_secret: xxx` where `xxx` is a random hex string (if your local instance is not on the Internet then doesn't much matter what you put there)
 
 ### Set up web app state
 ```
+bin/rake db:migrate RAILS_ENV=development 
 bin/rails r "ImportRun.delete_all" 
 bin/rake sync
 ```
@@ -67,7 +66,15 @@ At this point all the local resource ids are essentially random.  We would like 
 ```
 wget http://content.eol.org/resources.json
 ```
-Script here: (deserves a better home) https://github.com/jar398/testbed/blob/master/clobber_resource_ids.rb
+This script should do it: (deserves a better home) https://github.com/jar398/testbed/blob/master/clobber_resource_ids.rb
+
+### Start the web app
+```
+bin/rails r 'user = User.create!({email: "qwy104@mumble.net", username: "admin", password: "not-in-wiki", role: :admin}); user.activate'
+mysql -ueol -peol eol_development
+bin/rails s
+  <get api token if you want to use web services>
+```
 
 ### Misc
 Maybe in future for benefit of neo4j: increase OS limit on number of open files
