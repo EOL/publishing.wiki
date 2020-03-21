@@ -1,6 +1,6 @@
 I recently (10/1/2019) installed eol_website on a GNU/Linux laptop (distro = PureOS which is similar to Ubuntu).  Here is a cleaned up version of what I did. I may have made mistakes in the cleanup process, but maybe this information will be useful.
 
-UPDATE: Ruby version is now 2.6.5; added further webapp setup instructions
+UPDATE 3/20/2020: Ruby version is now 2.6.5; added further webapp setup instructions
 
 ### Install appropriate version of ruby
 ```
@@ -42,6 +42,8 @@ tar xzf ~/Downloads/neo4j-community-3.5.11-unix.tar.gz
 cd /usr/local/src; tar xzf ~/Downloads/neo4j-community-3.5.7-unix.tar.gz
 /usr/local/src/neo4j-community-3.5.7/bin/neo4j start
 ```
+I run neo4j in user mode, as it is not necessary to run it as root and running daemons in user mode is good security hygiene.  I restart it manually after each reboot.
+
 ### Install elasticsearch
 ```
 wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.2.1-amd64.deb
@@ -50,9 +52,9 @@ sudo systemctl start elasticsearch
 ```
 ### Configure the web app
 
-Copy config/secrets.sample.yml to config/secrets.yml and immediately edit it as follows:
+Copy config/secrets.sample.yml to config/secrets.yml and edit it as follows:
  1. Under `db:`, set `username: eol` and `password: eol`
- 1. Under `repository:`, set `url:` to either `https://beta-repo.eol.org` or `https://repo.eol.org` (I'm not sure which would be better for general development... sometimes beta is behind production)
+ 1. Under `repository:`, set `url:` to either `https://beta-repo.eol.org` or `https://repo.eol.org` (I'm not sure which would be better for general development... beta is missing 1/3 of the resources, and is usually behind production, but sometimes it has experimental resource versions that need to be tested)
  1. Set neo4j username and password if you changed them
  1. Under `development:` add `json_web_token_secret: xxx` where `xxx` is a random hex string (if your local instance is not on the Internet then doesn't much matter what you put there)
 
@@ -66,11 +68,11 @@ At this point all the local resource ids are essentially random.  We would like 
 ```
 wget "http://content.eol.org/resources.json?per_page=1000"
 ```
-Then, to ensure we don't get resource records competing transiently for unique ids, bump all the ids.  At the mysql prompt, do this:
+To ensure we don't have resource records that compete transiently for unique ids, modify all the ids.  At the mysql prompt, do this:
 ```
 update resources set id = id + 10000;
 ```
-This script should now accomplish the renumbering: (deserves a better home) https://github.com/jar398/testbed/blob/master/clobber_resource_ids.rb
+The following script should accomplish the renumbering: (deserves a better home) https://github.com/jar398/testbed/blob/master/clobber_resource_ids.rb
 
 ### Start the web app
 ```
@@ -78,6 +80,17 @@ bin/rails r 'user = User.create!({email: "qwy104@mumble.net", username: "admin",
 mysql -ueol -peol eol_development
 bin/rails s
   <get api token if you want to use web services>
+```
+For more durable server access do something like
+```
+nohup bin/rails s >rails.nohup &
+```
+
+### Load some resources
+
+At the very least, you'll need the dynamic hierarchy.  You have to get the resource id for each resource you want to 'publish' (TBD - not sure the best way to do this - search on content.eol.org/resources or something?).
+```
+bin/rake publish ID=xxx
 ```
 
 ### Misc
