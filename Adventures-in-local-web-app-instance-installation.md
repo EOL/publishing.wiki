@@ -102,9 +102,9 @@ bin/rails r clobber_resource_ids.rb
 
 ### Load some resources
 
-At the very least, you'll need the dynamic hierarchy.  You have to get the resource id for each resource you want to 'publish' (TBD - not sure the best way to do this - search on content.eol.org/resources or something?).
+At the very least, you'll need the dynamic hierarchy.  You have to get the resource id for each resource you want to 'publish' (TBD - not sure the best way to do this - search on content.eol.org/resources or something?).  E.g.
 ```
-bin/rake publish ID=xxx
+bin/rake publish ID=817
 ```
 
 ### Misc
