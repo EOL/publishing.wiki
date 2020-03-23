@@ -59,10 +59,13 @@ Copy config/secrets.sample.yml to config/secrets.yml and edit it as follows:
 
 ### Set up web app state
 ```
-bin/rake db:migrate RAILS_ENV=development 
+bin/rake db:environment:set RAILS_ENV=development
+bin/rake db:schema:load RAILS_ENV=development
 bin/rails r "ImportRun.delete_all" 
 bin/rake sync
 ```
+`db:schema:load` is only for a fresh database.  Use `db:migrate` under ordinary circumstances.
+
 At this point all the local resource ids are essentially random.  We would like for them to agree with one of the EOL resource repositories so that we can load resources.  To do this we need to get ahold of the correct ids, and alter the keys in the `resources` table in the database.
 ```
 wget "http://content.eol.org/resources.json?per_page=1000"
