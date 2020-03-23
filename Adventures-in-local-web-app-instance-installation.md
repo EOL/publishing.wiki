@@ -24,23 +24,22 @@ cp -p config/secrets.sample.yml config/secrets.tml
   <add json_web_token_secret: ... to the secrets file>
   <start mariadb = mysql>
 sudo mysql_secure_installation
-  <set the root password>
+  <set the root password if you've forgotten it>
 sudo mysql -u root -p
 create user 'eol'@'localhost' identified by 'eol';
-  <change 'root' to 'eol' in secrets.yml, change passwords to agree with 'eol' user>
 create database eol_development;
 grant all privileges on eol_development.* to 'eol'@'localhost';
 flush privileges;
 ```
 ### Install and start neo4j, which requires Java
 
-As of 3/20/2020, the EOL production server is running neo4j 3.5.7.
+As of 3/20/2020, the EOL production server is running neo4j 3.5.7.  I am gambling here that 3.5.11 is compatible, but to be careful us 3.5.7 (or whatever you know to be running at SI).
 ```
 sudo apt-get install openjdk-8-jdk
   <download Neo4j Community Edition 3.5.11 from neo4j.com>
 tar xzf ~/Downloads/neo4j-community-3.5.11-unix.tar.gz 
-cd /usr/local/src; tar xzf ~/Downloads/neo4j-community-3.5.7-unix.tar.gz
-/usr/local/src/neo4j-community-3.5.7/bin/neo4j start
+cd /usr/local/src; tar xzf ~/Downloads/neo4j-community-3.5.11-unix.tar.gz
+/usr/local/src/neo4j-community-3.5.11/bin/neo4j start
 ```
 I run neo4j in user mode, as it is not necessary to run it as root and running daemons in user mode is good security hygiene.  I restart it manually after each reboot.
 
@@ -54,8 +53,8 @@ sudo systemctl start elasticsearch
 
 Copy config/secrets.sample.yml to config/secrets.yml and edit it as follows:
  1. Under `db:`, set `username: eol` and `password: eol`
- 1. Under `repository:`, set `url:` to either `https://beta-repo.eol.org` or `https://repo.eol.org` (I'm not sure which would be better for general development... beta is missing 1/3 of the resources, and is usually behind production, but sometimes it has experimental resource versions that need to be tested)
- 1. Set neo4j username and password if you changed them
+ 1. Under `repository:`, set `url:` to either `https://beta-repo.eol.org` or `https://content.eol.org` (I'm not sure which would be better for general development... beta is missing 1/3 of the resources, and is usually behind production, but sometimes it has experimental resource versions that need to be tested)
+ 1. Set neo4j username and password if you changed them (see mariadb setup - suggestion there is user `eol` and password `eol`)
  1. Under `development:` add `json_web_token_secret: xxx` where `xxx` is a random hex string (if your local instance is not on the Internet then doesn't much matter what you put there)
 
 ### Set up web app state
