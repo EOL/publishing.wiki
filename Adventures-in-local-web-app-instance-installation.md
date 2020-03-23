@@ -57,16 +57,32 @@ Copy config/secrets.sample.yml to config/secrets.yml and edit it as follows:
  1. Set neo4j username and password if you changed them (see mariadb setup - suggestion there is user `eol` and password `eol`)
  1. Under `development:` add `json_web_token_secret: xxx` where `xxx` is a random hex string (if your local instance is not on the Internet then doesn't much matter what you put there)
 
-### Set up web app state
+### Set up web app database
 ```
 bin/rake db:environment:set RAILS_ENV=development
 bin/rake db:schema:load RAILS_ENV=development
-bin/rails r "ImportRun.delete_all" 
-bin/rake sync
 ```
 `db:schema:load` is only for a fresh database.  Use `db:migrate` under ordinary circumstances.
 
-At this point all the local resource ids are essentially random.  We would like for them to agree with one of the EOL resource repositories so that we can load resources.  To do this we need to get ahold of the correct ids, and alter the keys in the `resources` table in the database.
+### Start the web app
+```
+mysql -ueol -peol eol_development
+bin/rails s
+  <get api token if you want to use web services>
+```
+For more durable server access do something like
+```
+nohup bin/rails s >rails.nohup &
+```
+### Start to populate the database
+```
+bin/rails r 'user = User.create!({email: "qwy104@mumble.net", username: "admin", password: "not-in-wiki", role: :admin}); user.activate'
+bin/rails r "TraitBank::Admin.setup"
+bin/rails r "ImportRun.delete_all" 
+bin/rake sync
+```
+
+At this point all the local resource ids are essentially random.  We would like for them to agree with the EOL resource repository that we synced with (from secrets.yml) so that we can load resources.  To do this we need to get ahold of the correct ids, and alter the keys in the `resources` table in the database.
 ```
 wget "http://content.eol.org/resources.json?per_page=1000"
 ```
@@ -76,17 +92,6 @@ update resources set id = id + 10000;
 ```
 The following script should accomplish the renumbering: (deserves a better home) https://github.com/jar398/testbed/blob/master/clobber_resource_ids.rb
 
-### Start the web app
-```
-bin/rails r 'user = User.create!({email: "qwy104@mumble.net", username: "admin", password: "not-in-wiki", role: :admin}); user.activate'
-mysql -ueol -peol eol_development
-bin/rails s
-  <get api token if you want to use web services>
-```
-For more durable server access do something like
-```
-nohup bin/rails s >rails.nohup &
-```
 
 ### Load some resources
 
