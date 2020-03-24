@@ -78,15 +78,17 @@ nohup bin/rails s >rails.nohup &
 ```
 bin/rails r "TraitBank::Admin.setup"
 bin/rails r "ImportRun.delete_all" 
-bin/rake sync
 bin/rails r 'user = User.create!({email: "qwy104@mumble.net", \
  username: "admin", password: "not-in-wiki", role: :admin, \
  age_confirm: 1, tou_confirm: 1}); user.activate'
 ```
-
+### Get resource information and fix resource ids
+```
+bin/rake sync
+```
 At this point all the local resource ids are essentially random.  We would like for them to agree with the EOL resource repository that we synced with (specified in `secrets.yml`) so that we can load resources.  To do this we need to get ahold of the correct ids, and alter the keys in the `resources` table in the database.
 
-First, to ensure we don't have resource records that compete transiently for unique ids with the records that deserve them, modify all the ids so they don't conflict.  At the mysql prompt, do this:
+First, to ensure we don't have resource records that compete (even if transiently) for unique ids with the records that deserve them, modify all the ids so they don't conflict.  At the mysql prompt, do this:
 ```
 update resources set id = id + 10000;
 ```
@@ -94,7 +96,7 @@ Now get the correct ids from the content repository:
 ```
 wget "http://content.eol.org/resources.json?per_page=1000"
 ```
-Finally, renumber the resource records.  The following script will do this (it deserves a better home) 
+Finally, renumber the resource records using a SQL `UPDATE`.  The following script will do this (it deserves a better home) 
 ```
 wget https://github.com/jar398/testbed/blob/master/clobber_resource_ids.rb
 bin/rails r clobber_resource_ids.rb
