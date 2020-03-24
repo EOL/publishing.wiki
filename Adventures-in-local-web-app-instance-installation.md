@@ -82,6 +82,8 @@ bin/rails r 'user = User.create!({email: "qwy104@mumble.net", \
  username: "admin", password: "not-in-wiki", role: :admin, \
  age_confirm: 1, tou_confirm: 1}); user.activate'
 ```
+(actually that user setup command doesn't work; no way to log in... TBD)
+
 ### Get resource information and fix resource ids
 ```
 bin/rake sync
@@ -94,9 +96,9 @@ update resources set id = id + 10000;
 ```
 Now get the correct ids from the content repository:
 ```
-wget "http://content.eol.org/resources.json?per_page=1000"
+wget "http://eol.org/resources.json?per_page=1000"
 ```
-Finally, renumber the resource records using a SQL `UPDATE`.  The following script will do this (it deserves a better home) 
+Finally, renumber the resource records using SQL `UPDATE`.  The following script will do this (it deserves a better home) 
 ```
 wget https://github.com/jar398/testbed/blob/master/clobber_resource_ids.rb
 bin/rails r clobber_resource_ids.rb
@@ -104,9 +106,9 @@ bin/rails r clobber_resource_ids.rb
 
 ### Load some resources
 
-At the very least, you'll need the dynamic hierarchy.  You have to get the resource id for each resource you want to 'publish' (TBD - not sure the best way to do this - search on content.eol.org/resources or something?).  E.g.
+At the very least, you'll need the dynamic hierarchy.  You have to get the resource id for each resource you want to 'publish' (TBD - not sure the best way to do this - search on content.eol.org/resources or something?).  E.g. the following should load the dynamic hierarchy:
 ```
-bin/rake publish ID=817
+bin/rake publish ID=724
 ```
 
 ### Misc
