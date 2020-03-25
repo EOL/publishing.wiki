@@ -93,7 +93,7 @@ First, to ensure we don't have resource records that compete (even if transientl
 ```
 update resources set id = id + 10000;
 ```
-Now get the correct ids from the content repository:
+Now get the correct ids from the publishing site you want to be consistent with: (note, _not_ a harvesting/repository site)
 ```
 wget "http://eol.org/resources.json?per_page=1000"
 ```
