@@ -66,7 +66,6 @@ bin/rake db:schema:load RAILS_ENV=development
 
 ### Start the web app
 ```
-mysql -ueol -peol eol_development
 bin/rails s
   <get api token if you want to use web services>
 ```
