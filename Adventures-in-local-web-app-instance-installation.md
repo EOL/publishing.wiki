@@ -111,4 +111,10 @@ bin/rake publish ID=724
 ```
 
 ### Misc
+
+This might be useful:
+```
+bin/rails r TraitBank::Denormalizer.set_canonicals
+```
+
 Maybe in future for benefit of neo4j: increase OS limit on number of open files
