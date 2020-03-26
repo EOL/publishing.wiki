@@ -2,20 +2,6 @@ I recently (10/1/2019) installed eol_website on a GNU/Linux laptop (distro = Pur
 
 UPDATE 3/20/2020: Ruby version is now 2.6.5; added further webapp setup instructions
 
-### Install appropriate version of ruby
-```
-  <install rbenv, e.g. with sudo apt-get install rbenv>
-rbenv init
-  <add to .bashrc the following: eval "$(rbenv init -)">
-  <restart shell (or whatever) to activate this>
-mkdir -p "$(rbenv root)"/plugins
-git clone https://github.com/rbenv/ruby-build.git "$(rbenv root)"/plugins/ruby-build
-rbenv install 2.6.5
-  <install bundler 2.0.2 if necessary? a later version might work?>
-rbenv rehash
-  <cd to your clone of the eol_website repo>
-bin/bundle
-```
 ### Install and set up mariadb (= mysql)
 ```
 sudo apt-get install libmariadb-dev
@@ -49,7 +35,34 @@ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.2.1-am
 sudo dpkg -i elasticsearch-7.2.1-amd64.deb
 sudo systemctl start elasticsearch
 ```
+
+### Clone the `eol_website` repository
+Like it says.
+Then `cd` to the main directory of that clone.
+
+### Install appropriate version of ruby
+```
+sudo apt-get install rbenv
+rbenv init
+```
+Add the following to your .bashrc: `eval "$(rbenv init -)"`.
+Restart bash to activate this command.
+```
+The following is necessary only if `rbenv install` says it has never heard of the ruby version you asked it to install.  (`ruby-build` has a hardwired list of available ruby versions and sometimes it gets out of date.)
+```
+mkdir -p "$(rbenv root)"/plugins
+git clone https://github.com/rbenv/ruby-build.git "$(rbenv root)"/plugins/ruby-build
+```
+rbenv install 2.6.5
+rbenv rehash
+```
 ### Configure the web app
+
+Get its 'gems':
+```
+bin/bundle
+```
+(I had considerable trouble getting the currect version of `bundle` but it's my belief that that issue has been resolved.)
 
 Copy config/secrets.sample.yml to config/secrets.yml and edit it as follows:
  1. Under `db:`, set `username: eol` and `password: eol`
@@ -62,7 +75,7 @@ Copy config/secrets.sample.yml to config/secrets.yml and edit it as follows:
 bin/rake db:environment:set RAILS_ENV=development
 bin/rake db:schema:load RAILS_ENV=development
 ```
-`db:schema:load` is only for a fresh database.  Use `db:migrate` under ordinary circumstances.
+N.b. `db:schema:load` is only for a fresh database.  Use `db:migrate` under ordinary circumstances.
 
 ### Start the web app
 ```
@@ -87,7 +100,7 @@ bin/rails r 'user = User.create!({email: "qwy104@mumble.net", \
 ```
 bin/rake sync
 ```
-At this point all the local resource ids are essentially random.  We would like for them to agree with the EOL resource repository that we synced with (specified in `secrets.yml`) so that we can load resources.  To do this we need to get ahold of the correct ids, and alter the keys in the `resources` table in the database.
+At this point all the local resource ids (`id` column of the `resources` table) are essentially random.  We would like for them to agree with the EOL resource repository that we synced with (specified in `secrets.yml`) so that we can load resources.  To do this we need to get ahold of the correct ids, and alter the keys in the `resources` table in the database.
 
 First, to ensure we don't have resource records that compete (even if transiently) for unique ids with the records that deserve them, modify all the ids so they don't conflict.  At the mysql prompt, do this:
 ```
@@ -109,6 +122,7 @@ At the very least, you'll need the dynamic hierarchy.  You have to get the resou
 ```
 bin/rake publish ID=724
 ```
+Hmm, I can't get this to work...
 
 ### Misc
 
@@ -116,5 +130,11 @@ This might be useful:
 ```
 bin/rails r TraitBank::Denormalizer.set_canonicals
 ```
+
+If you want to work with some representative clade instead of the entire DH:
+```
+bin/rake clade:read CLADE_FILE=7662_data.tgz
+```
+except this doesn't seem to work.
 
 Maybe in future for benefit of neo4j: increase OS limit on number of open files
