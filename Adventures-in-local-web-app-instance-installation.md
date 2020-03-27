@@ -47,11 +47,13 @@ rbenv init
 ```
 Add the following to your .bashrc: `eval "$(rbenv init -)"`.
 Restart bash to activate this command.
-```
+
 The following is necessary only if `rbenv install` says it has never heard of the ruby version you asked it to install.  (`ruby-build` has a hardwired list of available ruby versions and sometimes it gets out of date.)
 ```
 mkdir -p "$(rbenv root)"/plugins
 git clone https://github.com/rbenv/ruby-build.git "$(rbenv root)"/plugins/ruby-build
+```
+Now get the right version.
 ```
 rbenv install 2.6.5
 rbenv rehash
