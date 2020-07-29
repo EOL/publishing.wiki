@@ -1,6 +1,6 @@
 A generic data connector enables textmining of attribute data from any EOL DarwinCore archive resource file containing text objects in the media file. The connector generates a new archive with the extracted trait data appended in occurrence and measurementOrFact files. 
 
-The connector is currently equipped to find Habitat (http://purl.obolibrary.org/obo/RO_0002303) records using the ENVO ontology. The textmining is followed by a human-curated processing step which filters out or remaps text strings we have found to be commonly misinterpreted.
+The connector is currently equipped to find Habitat (http://purl.obolibrary.org/obo/RO_0002303) records using the [ENVO Ontology](http://environmentontology.org/). The textmining is followed by a human-curated processing step which filters out or remaps text strings we have found to be commonly misinterpreted.
 
 To set up a new connector, the parameters needed are:
 
