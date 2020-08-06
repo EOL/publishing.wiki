@@ -6,11 +6,13 @@ To set up a new connector, the parameters needed are:
 
 * resource title from the EOL opendata repository, for the text resource to be processed
 * subjects of the articles to be selected for textmining
-* filename for the output file
+* numerical resource ID assigned by EOL. 
+- e.g. FishBase is 395 based from https://eol.org/resources/395
+- e.g. WoRMS is 459 based from https://eol.org/resources/459
 
 eg: to process Distribution articles from [this resource](https://opendata.eol.org/dataset/amphibiaweb/resource/639efbfb-3b79-49e7-894f-50df4fa25da8):
 
-{"resource":"AmphibiaWeb text", "subjects":"Distribution", "resource_id":"21_ENVO"}
+{"resource":"AmphibiaWeb text", "subjects":"Distribution", "resource_id":"21"}
 
 'subjects' can be pipe-delimited list of values, from the set: Associations, Behaviour, Biology, Conservation, ConservationStatus, Cyclicity, Cytology, Description, DiagnosticDescription, Diseases, Dispersal, Distribution, Ecology, Evolution, GeneralDescription, Genetics, Growth, Habitat, Key, Legislation, LifeCycle, LifeExpectancy, LookAlikes, Management, Migration, MolecularBiology, Morphology, Physiology, PopulationBiology, Procedures, Reproduction, RiskStatement, Size, TaxonBiology, Threats, Trends, TrophicStrategy, Use
 
