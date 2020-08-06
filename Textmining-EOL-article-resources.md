@@ -8,6 +8,7 @@ To set up a new connector, the parameters needed are:
 * subjects of the articles to be selected for textmining
 * numerical resource ID assigned by EOL. 
 > e.g. FishBase is 395 based from https://eol.org/resources/395
+
 > e.g. WoRMS is 459 based from https://eol.org/resources/459
 
 eg: to process Distribution articles from [this resource](https://opendata.eol.org/dataset/amphibiaweb/resource/639efbfb-3b79-49e7-894f-50df4fa25da8):
