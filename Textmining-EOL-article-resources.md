@@ -6,7 +6,7 @@ To set up a new connector, the parameters needed are:
 
 * resource title from the EOL opendata repository, for the text resource to be processed
 * subjects of the articles to be selected for textmining
-* numerical resource ID assigned by EOL. 
+* numerical resource ID, preferably the one assigned by EOL. 
 > e.g. FishBase is 395 based from https://eol.org/resources/395
 
 > e.g. WoRMS is 459 based from https://eol.org/resources/459
