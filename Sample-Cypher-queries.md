@@ -1,4 +1,4 @@
-This page is deprecated.  See [the documentation in the repository's doc directory](blob/master/doc/query-examples.md).
+This page is deprecated.  See [the documentation in the repository's doc directory](../blob/master/doc/query-examples.md).
 
 ----
 
