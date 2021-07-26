@@ -3,7 +3,7 @@ EOL attribute datasets include a number of resources textmined from literature s
 # Source text formats
 * Some sources have .txt immediately available (eg: [Biodiversity Heritage Library](https://www.biodiversitylibrary.org/))
     * text quality in born digital series and documents is treated as reliable
-    * OCRed series and documents vary in text quality; they may be either heavily curated or rejected
+    * Documents digitized with Optical Character Recognition (OCR) vary in text quality; they may be either heavily curated or rejected
     * Some resources have .epub format available (eg: [Smithsonian contributions](https://repository.si.edu/handle/10088/796)); txt is extracted using the Convertio API; text quality in these resources is treated as reliable
 * Most remaining resources are .pdf only (eg: other SI Dspace documents). txt is extracted using pdftotext. 
     * Born digital pdf sources can be treated as reliable
@@ -22,3 +22,7 @@ EOL attribute datasets include a number of resources textmined from literature s
 * Taxon names are detected using [Global Names Recognition and Discovery](https://github.com/GlobalNamesArchitecture/gnrd)
 * attribute terms (geography, habitat, growth form, life history, measures of size) are detected using the [Pensoft Annotator](https://annotator.pensoft.net/), using custom ontologies based on selections from [OBOFoundry](http://obofoundry.org/) ontologies, [geonames](https://www.geonames.org/), and [wikidata](https://www.wikidata.org/wiki/Wikidata:Main_Page)
     * selections for ontologies are based on terms already in use on EOL, neglecting terms that are likely to be ambiguous or easily misinterpreted
+# Challenges
+* Most of the cases where resources were not practical to parse or required a significant level of manual intervention were the result of heterogeneous document formatting. OCR may contribute to this, but deliberate changes in format over time for long lived publications are a more important source of this variation. An interactive annotation tool like Plazi's [GoldenGate](http://plazi.org/resources/treatmentbank/goldengate-editor/) may be the best solution for preparing resources in this category for textmining.
+* Many older or less well preserved documents have sufficient error rates in their OCR that record loss due to missed taxon names or attribute terms is significant. A human-in-the-loop solution may be useful here also, but detecting candidate "false negative" sections remains an unsolved problem.
+* So far, only the most "obvious" types of attribute data are being detected- primarily attributes where a single text string, usually the attribute value (eg: crepuscular) is sufficient by itself to strongly imply the fact in question (This taxon has a crepuscular circadian rythm.) Attributes described by more elaborate semantic construction could be detected using [Natural Language Processing](https://en.wikipedia.org/wiki/Natural_language_processing).
