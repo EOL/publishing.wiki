@@ -19,4 +19,4 @@
 # Textmining tools
 * Taxon names are detected using [Global Names Recognition and Discovery](https://github.com/GlobalNamesArchitecture/gnrd)
 * attribute terms (geography, habitat, growth form, life history, measures of size) are detected using the [Pensoft Annotator](https://annotator.pensoft.net/), using custom ontologies based on selections from [OBOFoundry](http://obofoundry.org/) ontologies, [geonames](https://www.geonames.org/), and [wikidata](https://www.wikidata.org/wiki/Wikidata:Main_Page)
-    *selections for ontologies are based on terms already in use on EOL, neglecting terms that are likely to be ambiguous or easily misinterpreted
+    * selections for ontologies are based on terms already in use on EOL, neglecting terms that are likely to be ambiguous or easily misinterpreted
