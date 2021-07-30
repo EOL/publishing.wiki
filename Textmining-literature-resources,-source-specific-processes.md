@@ -1,3 +1,11 @@
+So far, every data hub from which resources have been textmined behaves slightly differently.
+
+# Smithsonian Contributions
+The [Smithsonian Contributions](https://repository.si.edu/handle/10088/796) series were processed from .epub format. The steps were:
+* [Convertio](https://convertio.co/) API to .txt format
+* Detect [Section Patterns](https://github.com/EOL/eol_website/wiki/Textmining-literature-resources,-Section-Patterns)
+* [Target Text processing](https://github.com/EOL/eol_website/wiki/Textmining-literature-resources,-Target-Text-processing-patterns)
+
 # TreatmentBank
 TreatmentBank is equipped with annotated sections (elements) enabling more targeted applications of ontologies and target patterns specific to each treatment element. Elements are quite variable in their contents, but only a few are likely to be productive
 * in div type="description": all ontologies and patterns
