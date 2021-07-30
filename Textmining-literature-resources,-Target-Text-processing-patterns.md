@@ -10,10 +10,10 @@ newline [number or number range] [units term] [dimension term]
 
 **combinations producing records:**
 (Units and dimension terms must agree. Pattern 1 shown, but applies to all patterns. )
-"plant"..."high"
-["leaf", "rhizome", "body", "leg", "wing", "tarsus", "antenna"]... "long"
-["leaf", "body", "wing"]... "wide"
-["body", "cell", "bell", "colony"]... "in diameter"
+* "plant"..."high"
+* ["leaf", "rhizome", "body", "leg", "wing", "tarsus", "antenna"]... "long"
+* ["leaf", "body", "wing"]... "wide"
+* ["body", "cell", "bell", "colony"]... "in diameter"
 
 # Associates patterns
 newline "Associates" [up to four punctuation marks, and/or up to two words] [Taxon name]
