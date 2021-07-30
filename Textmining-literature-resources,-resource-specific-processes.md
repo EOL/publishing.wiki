@@ -1,7 +1,7 @@
 # TreatmentBank
 TreatmentBank is equipped with annotated sections (elements) enabling more targeted applications of ontologies and target patterns specific to each treatment element. Elements are quite variable in their contents, but only a few are likely to be productive
 * in div type="description": all ontologies and patterns
-* in div type="materials_examined": Geography ontology; records detected may use predicate "native to"
+* in div type="materials_examined": Geography ontology
 * in div type="distribution": 
   * Habitat ontology
   * Geography ontology
