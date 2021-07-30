@@ -4,7 +4,7 @@ EOL attribute datasets include a number of resources textmined from literature s
 * Some sources have .txt immediately available (eg: [Biodiversity Heritage Library](https://www.biodiversitylibrary.org/))
     * text quality in born digital series and documents is treated as reliable
     * Documents digitized with Optical Character Recognition (OCR) vary in text quality; they may be either heavily curated or rejected
-    * Some resources have .epub format available (eg: [Smithsonian contributions](https://repository.si.edu/handle/10088/796)); txt is extracted using the Convertio API; text quality in these resources is treated as reliable
+    * Some resources have .epub format available (eg: [Smithsonian contributions](https://repository.si.edu/handle/10088/796)); txt is extracted using the [Convertio](https://convertio.co/) API; text quality in these resources is treated as reliable
 * Most remaining resources are .pdf only (eg: other SI Dspace documents). txt is extracted using pdftotext. 
     * Born digital pdf sources can be treated as reliable
     * OCRed pdf sources vary in quality and may require additional curation
