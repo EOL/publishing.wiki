@@ -1,13 +1,14 @@
 So far, every data hub from which resources have been textmined behaves slightly differently.
 
 # Smithsonian Contributions
-The [Smithsonian Contributions](https://repository.si.edu/handle/10088/796) series were processed from .epub format. The steps were:
+The [Smithsonian Contributions](https://repository.si.edu/handle/10088/796) series were processed from .epub format. The steps are:
 * [Convertio](https://convertio.co/) API to .txt format
 * Detect [Section Patterns](https://github.com/EOL/eol_website/wiki/Textmining-literature-resources,-Section-Patterns)
 * [Target Text processing](https://github.com/EOL/eol_website/wiki/Textmining-literature-resources,-Target-Text-processing-patterns)
 
 # TreatmentBank
-TreatmentBank is equipped with annotated sections (elements) enabling more targeted applications of ontologies and target patterns specific to each treatment element. Elements are quite variable in their contents, but only a few are likely to be productive
+[TreatmentBank](http://plazi.org/resources/treatmentbank/) resources are already parsed into species sections, so target text processes can be applied without any prior manipulation. The resources are also equipped with annotated sections (elements) enabling targeted applications of ontologies and target patterns specific to each treatment element.
+
 * in div type="description": all ontologies and patterns
 * in div type="materials_examined": Geography ontology
 * in div type="distribution": 
@@ -19,9 +20,14 @@ TreatmentBank is equipped with annotated sections (elements) enabling more targe
 * In other instances of tax:name, name and ancestry of other taxa mentioned in the treatment can be found. This structure should be inserted into the [Associates patterns](https://github.com/EOL/eol_website/wiki/Textmining-literature-resources,-Target-Text-processing-patterns#associates-patterns), in place of the target taxon name.
 
 # Biodiversity Heritage Library
-Two test resources were selected: [Memoirs of the American Entomological Society](https://www.biodiversitylibrary.org/bibliography/6193) and [North American Flora](https://www.biodiversitylibrary.org/bibliography/889). Text has been extracted by Optical Character Recognition and is available from BHL data services, but this text requires an extra processing step, after taxon names are found, with an additional set of patterns, to identify or eliminate non-target artifacts that might interfere with detection of target text.
+Two test resources were selected: [Memoirs of the American Entomological Society](https://www.biodiversitylibrary.org/bibliography/6193) and [North American Flora](https://www.biodiversitylibrary.org/bibliography/889). Text has been extracted by Optical Character Recognition and is available from BHL data services, but this text requires an extra processing step, after taxon names are found, with an additional set of patterns, to identify or eliminate non-target artifacts that might interfere with detection of target text. The steps are:
 
-These patterns work fairly well, but there are enough exceptions that it is clear this method will require a human in the loop and will not scale very fast. It will still be helpful for priority resources that are only available as OCR text.
+* Pre-processing patterns (below)
+* Detect [Section Patterns](https://github.com/EOL/eol_website/wiki/Textmining-literature-resources,-Section-Patterns)
+* [Target Text processing](https://github.com/EOL/eol_website/wiki/Textmining-literature-resources,-Target-Text-processing-patterns)
+
+
+These pre-processing patterns work fairly well, but there are enough exceptions that it is clear this method will require a human in the loop and will not scale very fast. It will still be helpful for priority resources that are only available as OCR text.
 
 ## header/footer pattern
 
