@@ -6,7 +6,7 @@ EOL attribute datasets include a number of resources textmined from literature s
     * Documents digitized with Optical Character Recognition (OCR) vary in text quality; they may be either heavily curated or rejected
     * Some resources have .epub format available (eg: [Smithsonian contributions](https://repository.si.edu/handle/10088/796)); txt is extracted using the [Convertio](https://convertio.co/) API; text quality in these resources is treated as reliable
 * Most remaining resources are .pdf only (eg: other SI Dspace documents). txt is extracted using pdftotext. 
-    * Ttext quality of born digital pdf sources is treated as reliable
+    * Text quality of born digital pdf sources is treated as reliable
     * OCRed pdf sources vary in quality and may require additional curation
         * OCRed pdf sources with multiple columns or other text flow disruption are problematic and have not yet been attempted
 # Levels of organization
