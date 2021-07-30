@@ -13,8 +13,7 @@ Species section target text - everything between the start and stop patterns, or
 * ["body", "cell", "bell", "colony"]... "in diameter"
 
 # Associates patterns
-newline "Associates" [up to four punctuation marks, and/or up to two words] [Taxon name]
-newline ["Host", "Hosts", "Host plant", "Host plants"] [up to four punctuation marks, and/or up to two words]  [Taxon name]
-newline ["On", "Found on"] [up to four punctuation marks, and/or up to two words]  [Taxon name]
-(this pattern to be used selectively, default off. Appropriate for documents known to describe obligate parasites or other symbionts, sessile microbes or fungi)
+* newline "Associates" [up to four punctuation marks, and/or up to two words] [Taxon name]
+* newline ["Host", "Hosts", "Host plant", "Host plants"] [up to four punctuation marks, and/or up to two words]  [Taxon name]
+* newline ["On", "Found on"] [up to four punctuation marks, and/or up to two words]  [Taxon name] _(this pattern to be used selectively, default off. Appropriate for documents known to describe obligate parasites or other symbionts, sessile microbes or fungi)_
 
