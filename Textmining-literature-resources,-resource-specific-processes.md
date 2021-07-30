@@ -23,51 +23,53 @@ Page footers appear every page or every second page, immediately before the page
 While headers and footers are removed, actual page breaks are retained for use in further artifact cleanup.
 
 
-Note about the next 4 patterns:
-Because line breaks behave differently within a Species Section synonymy, a List, or a Key, than they do elsewhere in a document, these sections must be detected by a new method, so that line breaks can be interpreted and processed reliably. Line breaks can be processed the same way in either a synonymy or a List. They do not need to be processed in a Key, as Keys are not target text, but the whole Key must be detected so that it can be excluded.
-list/synonymy upstream pattern 
+## contextual section patterns
+Because line breaks behave differently within a Species Section synonymy, a List, or a Key, than they do elsewhere in a document, these sections must be detected, so that line breaks can be interpreted and processed reliably in each context. Line breaks can be processed the same way in either a synonymy or a List. They do not need to be processed in a Key, as Keys are not target text, but the whole Key must be detected so that it can be excluded.
+
+### list/synonymy upstream pattern 
 Considering only lines that are not empty and disregarding leading spaces in a line:
-no more than 2 lines in sequence that don’t begin with a taxon name
-no more than 3 lines in sequence that don’t begin with a species name
-at least two lines beginning with species names
+* no more than 2 lines in sequence that don’t begin with a taxon name
+* no more than 3 lines in sequence that don’t begin with a species name
+* at least two lines beginning with species names
 
-Place a line break before each taxon name. Remove all other line breaks between the first taxon name and the last taxon name
-key pattern
-sample document
+Process: Place a line break before each taxon name. Remove all other line breaks between the first taxon name and the last taxon name
+
+### key pattern
+[sample document](https://www.biodiversitylibrary.org/item/120081#page/55/mode/1up)
 Considering only lines that are not empty:
-A line beginning with "Key" followed within 12 lines by a line beginning or ending with a numeral. 
-no more than 12 lines in sequence that don’t either begin or end with a numeral
-at least 3 in every 20 sequential lines must either begin or end with a numeral
-sequence: considering only lines that begin with a numeral, the numeral must increment by 1 most of the time. (no more than 3 deviations per 5, no more than 5 per 20)
-The Key pattern ends after the last line with a sequential beginning numeral
+* A line beginning with "Key" followed within 12 lines by a line beginning or ending with a numeral. 
+* no more than 12 lines in sequence that don’t either begin or end with a numeral
+* at least 3 in every 20 sequential lines must either begin or end with a numeral
+* sequence: considering only lines that begin with a numeral, the numeral must increment by 1 most of the time. (no more than 3 deviations per 5, no more than 5 per 20)
+* The Key pattern ends after the last line with a sequential beginning numeral
 
-All Key text should be removed.
-line break patterns
+Process: All Key text should be removed.
+
+### line break patterns
 Line breaks appear every time text is wrapped, in addition to between paragraphs. Different behavior appears in certain contexts, so this pattern must be processed AFTER the List/Synonymy Upstream Pattern.
 
-2 line breaks followed by a space => space
+* 2 line breaks followed by a space => space
+* 4 line breaks => 2 line breaks
+* dash followed by 2 line breaks followed by a space => remove all
 
-4 line breaks => 2 line breaks
+### list/synonymy downstream pattern 
+After processing the line break pattern, additional lists and synonymies may become detectable, so the same process should be run again.
 
-dash followed by 2 line breaks followed by a space => remove all
-list/synonymy downstream pattern 
-After processing the line break pattern, additional lists and synonymies may appear, so the same process should be run again.
-non paragraph text patterns
+## non paragraph text patterns
 Artifacts including plates, in-line figures, tables and keys are detected only in order to discard this text. No attempt is made to target any data in this form.
 
-Table displayed sideways pattern: 
->200 total lines in a page
-	AND/OR
->100 blank lines in a page
-	POSSIBLE ADDITIONAL FILTER
-short lines, average <20 characters/line (without species names; that pattern could be a List)
-Caption pattern: 
+### Table displayed sideways pattern 
+* >200 total lines in a page
+* >100 blank lines in a page
+
+### Caption pattern
 Following a line break, "Fig.", "Figure" or "Map" begins the next line
 	AND NOT
 immediately preceded by a line beginning with a species name
-	POSSIBLE ADDITIONAL FILTER
-we might reduce false positives by only recognizing this pattern IF the text content of the page is low, <1000 characters
-Footnote pattern: 
+
+_we might reduce false positives by only recognizing this pattern IF the text content of the page is low, <1000 characters_
+
+### Footnote pattern
 newline
 [one paragraph or sequence of paragraphs each beginning with a numeral, immediately preceding a page break]
 
