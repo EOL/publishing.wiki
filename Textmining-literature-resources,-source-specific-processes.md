@@ -1,4 +1,4 @@
-So far, every data hub from which resources have been textmined behaves slightly differently.
+Every data hub from which resources have been textmined behaves slightly differently.
 
 # Smithsonian Contributions
 The [Smithsonian Contributions](https://repository.si.edu/handle/10088/796) series were processed from .epub format. The steps are:
