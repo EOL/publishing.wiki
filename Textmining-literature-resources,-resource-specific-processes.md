@@ -59,13 +59,12 @@ After processing the line break pattern, additional lists and synonymies may bec
 Artifacts including plates, in-line figures, tables and keys are detected only in order to discard this text. No attempt is made to target any data in this form.
 
 ### Table displayed sideways pattern 
-* >200 total lines in a page
-* >100 blank lines in a page
+* at least 200 total lines in a page
+* at least 100 blank lines in a page
 
 ### Caption pattern
-Following a line break, "Fig.", "Figure" or "Map" begins the next line
-	AND NOT
-immediately preceded by a line beginning with a species name
+newline ["Fig.", "Figure" or "Map"]
+**Not immediately preceded by a line beginning with a species name**
 
 _we might reduce false positives by only recognizing this pattern IF the text content of the page is low, <1000 characters_
 
