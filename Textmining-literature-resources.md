@@ -12,7 +12,7 @@ EOL attribute datasets include a number of resources textmined from literature s
 # Levels of organization
 * Resource (harvested into EOL as one dataset): a book, monograph, journal or serial 
 * Document: one text file within a resource; may be a chapter, volume or issue; specific attribution metadata required, and pattern parameters for detecting text Sections
-* Section: a segment of text which can be recognized by stereotyped landmarks, other content, and distribution of text and whitespace, and which can be parsed to yield facts pertaining to taxa; usually a species description or account, or a taxon checklist
+* Section: a segment of text which can be recognized by text patterns including stereotyped landmarks, particular text strings, and distribution of text and whitespace, and which can be parsed to yield facts pertaining to taxa; usually a species description or account, or a taxon checklist
 # Manual parameters
 * Resources are selected by admin (eg: [Smithsonian Contributions to Zoology](https://repository.si.edu/handle/10088/5097), [North American Flora](https://www.biodiversitylibrary.org/bibliography/889))
 * A Resource can globally assigned ancestry data or attribute value constraints by admin
