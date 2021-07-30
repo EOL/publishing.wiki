@@ -11,8 +11,8 @@ EOL attribute datasets include a number of resources textmined from literature s
         * OCRed pdf sources with multiple columns or other text flow disruption are problematic and have not yet been attempted
 # Levels of organization
 * Resource (harvested into EOL as one dataset): a book, monograph, journal or serial. [_Browse and download resource archives_](https://opendata.eol.org/dataset?tags=Textmined+literature)
-* Document: one text file within a resource; may be a chapter, volume or issue; specific attribution metadata required, and pattern parameters for detecting text Sections
-* Section: a segment of text which can be recognized by text patterns including stereotyped landmarks, particular text strings, and distribution of text and whitespace, and which can be parsed to yield facts pertaining to taxa; usually a species description or account, or a taxon checklist
+* Document: data originating from one text file within a resource; may be a chapter, volume or issue; attribution metadata is determined per document
+* Section: a segment of text within a Document which can be recognized by text patterns including stereotyped landmarks, particular text strings, and distribution of text and whitespace, and which can be parsed to yield facts pertaining to taxa; usually a species description or account, or a taxon checklist. A section may produce one or more attribute data records.
 # Manual parameters
 * Resources are selected by admin (eg: [Smithsonian Contributions to Zoology](https://repository.si.edu/handle/10088/5097), [North American Flora](https://www.biodiversitylibrary.org/bibliography/889))
 * A Resource or a Document can be globally assigned ancestry data or attribute value constraints by admin
