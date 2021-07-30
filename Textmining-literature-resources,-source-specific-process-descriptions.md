@@ -7,7 +7,7 @@ The [Smithsonian Contributions](https://repository.si.edu/handle/10088/796) seri
 * [Target Text processing](https://github.com/EOL/eol_website/wiki/Textmining-literature-resources,-Target-Text-processing-patterns)
 
 # TreatmentBank
-[TreatmentBank](http://plazi.org/resources/treatmentbank/) resources are already parsed into species sections, so target text processes can be applied without any prior manipulation. The resources are also equipped with annotated sections (elements) enabling targeted applications of ontologies and target patterns specific to each treatment element.
+[TreatmentBank](http://plazi.org/resources/treatmentbank/) resources are already parsed into species sections, so [Target Text processing](https://github.com/EOL/eol_website/wiki/Textmining-literature-resources,-Target-Text-processing-patterns) can be applied without any prior manipulation. The resources are also equipped with annotated sections (elements) enabling targeted applications of ontologies and target patterns specific to each treatment element.
 
 * in div type="description": all ontologies and patterns
 * in div type="materials_examined": Geography ontology
