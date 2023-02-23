@@ -1,0 +1,15 @@
+# Harvesting the Trait Data Set
+
+Once a taxonomic inference trait data set has been uploaded to the [EOL Open Data repository](https://opendata.eol.org/dataset/trait-spreadsheet-repository), it can be submitted to the [EOL Resource Harvester](http://content.eol.org/). Under **Import from OpenData**, enter the resource page url in the **Opendata url** field. Make sure you enter the _resource page url_ (https://opendata.eol.org/dataset/[data set name]/_resource_/[resourceID]), NOT the data set url (the parent page of the resource page) or the url for the resource file (which is listed on the resource page). Please review the metadata for the imported resource and revise them as needed. Then click on **re-harvest** to initiate the harvest. The harvest may take a while, depending on the size of your data set. Once it is completed, please review the harvest report (under Harvests on the resource page) to see if there were any errors or warnings. Check if the harvest content has the expected number of taxa (nodes) and traits and make sure there are no unmatched nodes. 
+
+# Publishing the Trait Data Set
+
+If your trait data set harvest was successful, you can publish your data set on EOL. On the EOL resource page, go to **see in production**, then click on **republish**. The publishing process may take a while, depending on the size of your data set. Keep an eye on the Publish Log. It will indicate when the publication process is completed. Spot check the data tabs of the EOL pages for some of your start nodes. These pages should now show the trait data records from your data set. Descendant pages will not yet have the data records, because the branches have not yet been painted.
+
+# Painting Branches
+
+After your resource is published, you can use the [branchpainting tool](https://jenkins.eol.org/job/01%20Scheduled%20Scripts/job/04%20Branch%20Painting%20-%20using%20prod/job/branch_paint_using_resource_ID/) to propagate trait values to the descendants of your start nodes. The new trait data records inferred from the start and stop nodes in your data set will be added directly in the EOL graph database. 
+
+Click on **Build with Parameters** and enter the resource ID of your published resource. You can get the resource ID from the resource url in production, e.g., if the url of your resource is https://eol.org/resources/12345, your resource ID is 12345. Click on **Build** to initiate the branchpainting process. The branchpainting script looks for start nodes in the data set and copies the parent trait data record to all of the node’s descendants until it encounters a stop node. 
+
+Once the branchpainting process has finished, spot check the data tabs of the EOL pages of some of your start node descendants to make sure the branches got painted properly. Trait data records that were created via taxonomic inference will have an **inherited from** metadata value for the EOL page ID of the start node from which the record was inferred. There will also be a **scientific name** metadata record for the start node and a listing of relevant stop nodes.
