@@ -6,7 +6,7 @@ Taxonomic inference trait data sets follow a modified [DarwinCore Archive](https
 
 # Trait Data Spreadsheet Template 
 
-A [spreadsheet template](https://editors.eol.org/eol_php_code/applications/trait_data_import/temp/Trait_template.xlsx) is available to facilitate the manual creation of taxonomic inference data sets using a flat table format. Once completed, the template is uploaded to the [Trait spreadsheet to DwC-A Tool](https://editors.eol.org/eol_php_code/applications/trait_data_import/main.php) which converts the data to a DarwinCore Archive with relevant extensions. Archives will then be available for download and harvest in the [EOL Open Data repository](https://opendata.eol.org/dataset/trait-spreadsheet-repository).
+A [spreadsheet template](https://editors.eol.org/eol_php_code/applications/trait_data_import/temp/Trait_template.xlsx) is available to facilitate the manual creation of taxonomic inference data sets using a flat table format. Once completed, the template is uploaded to the [Trait spreadsheet to DwC-A Tool](https://editors.eol.org/eol_php_code/applications/trait_data_import/main.php) which converts the data to a DarwinCore Archive with relevant extensions. Archives will then be available in the [EOL Open Data repository](https://opendata.eol.org/dataset/trait-spreadsheet-repository), for download or for harvest into EOL.
 
 ## Required/Recommended Data Columns
 
